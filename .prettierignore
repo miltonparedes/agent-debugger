@@ -1,0 +1,14 @@
+node_modules
+dist
+build
+coverage
+.git
+*.min.js
+*.min.css
+packages/sdk/go
+packages/sdk/ts
+packages/tui
+*.db
+*.sqlite
+*.log
+.scratchpad

@@ -1,0 +1,64 @@
+{
+  "name": "agentlab",
+  "version": "0.1.0",
+  "private": true,
+  "description": "AgentLab - Development toolkit for LLM-based agents",
+  "author": "AgentLab Team",
+  "license": "MIT",
+  "type": "module",
+  "bin": {
+    "agentlab": "./dist/agentlab"
+  },
+  "files": [
+    "dist"
+  ],
+  "workspaces": [
+    "packages/*"
+  ],
+  "scripts": {
+    "dev": "bun --hot src/main.ts",
+    "dev:tui": "bun --hot src/dev-tui.ts",
+    "dev:backend": "bun --hot src/main-simple.ts",
+    "build": "bun run build:clean && bun run build:compile",
+    "build:clean": "rm -rf dist",
+    "build:compile": "bun build src/main.ts --compile --minify --target bun-darwin-arm64 --outfile dist/agentlab",
+    "build:all-platforms": "bun run build:clean && bun run build:darwin && bun run build:linux",
+    "build:darwin": "bun build src/main.ts --compile --minify --target bun-darwin-arm64 --outfile dist/agentlab-darwin-arm64 && bun build src/main.ts --compile --minify --target bun-darwin-x64 --outfile dist/agentlab-darwin-x64",
+    "build:linux": "bun build src/main.ts --compile --minify --target bun-linux-x64 --outfile dist/agentlab-linux-x64 && bun build src/main.ts --compile --minify --target bun-linux-arm64 --outfile dist/agentlab-linux-arm64",
+    "start": "bun src/main.ts",
+    "test": "bun test --timeout 30000",
+    "test:watch": "bun test --watch",
+    "lint": "eslint . --ext .ts,.tsx --max-warnings 0",
+    "lint:fix": "eslint . --ext .ts,.tsx --fix",
+    "format": "prettier --write .",
+    "format:check": "prettier --check .",
+    "typecheck": "tsc --noEmit --skipLibCheck",
+    "typecheck:watch": "tsc --noEmit --skipLibCheck --watch",
+    "clean": "rm -rf dist node_modules packages/*/node_modules .bun"
+  },
+  "dependencies": {
+    "ink": "^4.4.1",
+    "react": "^18.2.0"
+  },
+  "devDependencies": {
+    "@types/bun": "latest",
+    "@types/react": "^18.2.48",
+    "@typescript-eslint/eslint-plugin": "^6.19.0",
+    "@typescript-eslint/parser": "^6.19.0",
+    "eslint": "^8.56.0",
+    "eslint-config-prettier": "^9.1.0",
+    "eslint-plugin-prettier": "^5.1.3",
+    "eslint-plugin-react": "^7.33.2",
+    "eslint-plugin-react-hooks": "^4.6.0",
+    "prettier": "^3.2.4",
+    "react-devtools-core": "^6.1.5",
+    "typescript": "^5.3.3"
+  },
+  "engines": {
+    "bun": ">=1.2.0"
+  },
+  "trustedDependencies": [
+    "@agentlab/core",
+    "@agentlab/shared"
+  ]
+}

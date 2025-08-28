@@ -1,0 +1,52 @@
+# Bun configuration for AgentLab monorepo
+# See: https://bun.sh/docs/bundler/bunfig
+
+[install]
+# Auto-install missing packages
+auto = true
+# Enable exact versions
+exact = false
+# Use optional dependencies
+optional = true
+# Enable peer dependencies
+peer = true
+# Cache directory
+cache = "node_modules/.cache/bun"
+
+[install.scopes]
+# Workspace scopes
+"@agentlab" = { url = "workspace:*" }
+
+[run]
+# Enable hot reload for development
+hot = true
+# Shell to use for scripts
+shell = "system"
+
+[test]
+# Test timeout
+timeout = 30000
+# Coverage output
+coverage = true
+
+[build]
+# Enable minification
+minify = true
+# Target environment
+target = "bun"
+# Enable source maps in development
+sourcemap = "inline"
+
+[bundler]
+# Bundle splitting
+splitting = true
+# Tree shaking
+treeShaking = true
+# Enable JSX
+jsx = "react-jsx"
+
+[bundler.compile]
+# Compile flags for binary generation
+minifyWhitespace = true
+minifyIdentifiers = true
+minifySyntax = true

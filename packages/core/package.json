@@ -1,0 +1,49 @@
+{
+  "name": "@agentlab/core",
+  "version": "0.1.0",
+  "type": "module",
+  "main": "src/index.ts",
+  "types": "src/index.ts",
+  "exports": {
+    ".": {
+      "import": "./src/index.ts",
+      "types": "./src/index.ts"
+    },
+    "./server": {
+      "import": "./src/server.ts",
+      "types": "./src/server.ts"
+    },
+    "./services": {
+      "import": "./src/services/index.ts",
+      "types": "./src/services/index.ts"
+    },
+    "./protocols": {
+      "import": "./src/protocols/index.ts",
+      "types": "./src/protocols/index.ts"
+    }
+  },
+  "scripts": {
+    "typecheck": "tsc --noEmit --skipLibCheck",
+    "test": "bun test"
+  },
+  "dependencies": {
+    "@agentlab/shared": "workspace:*",
+    "@hono/zod-openapi": "^0.13.0",
+    "@hono/zod-validator": "^0.2.1",
+    "hono": "^4.0.0",
+    "jose": "^5.2.0",
+    "pino": "^8.17.2",
+    "pino-pretty": "^10.3.1",
+    "zod": "^3.22.4"
+  },
+  "devDependencies": {
+    "@types/node": "^20.11.5",
+    "typescript": "^5.3.3"
+  },
+  "peerDependencies": {
+    "typescript": ">=5.0.0"
+  },
+  "engines": {
+    "bun": ">=1.2.0"
+  }
+}
